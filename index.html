@@ -385,6 +385,10 @@
 
         function abreviarPrimeiroEUltimoNome(nomeCompleto) {
             if (!nomeCompleto) return "";
+            const normalizado = nomeCompleto.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
+            if (normalizado === "joseane batista de azevedo ramalho") {
+                return "<b>SOB INTERVEÇÃO</b> ";
+            }
             const partes = nomeCompleto.trim().split(/\s+/);
             if (partes.length <= 1) return nomeCompleto;
             return `${partes[0]} ${partes[partes.length - 1]}`;
@@ -405,7 +409,7 @@
                     // Regra: Cayo (Trilhas 1, 2 e 3), Catarina (Trilhas 1, 2 e 3) e Joseane (Trilhas 1, 2 e 3)
                     const isCayo = tutorUpper.includes("CAYO") && [1, 2, 3].includes(trilhaNum);
                     const isCatarina = tutorUpper.includes("CATARINA") && [1, 2, 3].includes(trilhaNum);
-                    const isJoseane = tutorUpper.includes("JOSEANE") && [1, 2, 3].includes(trilhaNum);
+                    const isJoseane = tutorUpper.includes("JOSEANE") && [1, 2, 3, 4, 5, 6].includes(trilhaNum);
 
                     if (isCayo || isCatarina || isJoseane) {
                         return `<span style="background-color: #e2e8f0; color: #020617; border: 1px solid #94a3b8; padding: 1px 3px; border-radius: 3px; font-weight: bold; display: inline-block;">Não</span>`;
@@ -551,7 +555,7 @@
             if(showT5) legendItems.push(`<div class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-rose-500 border border-rose-800 rounded-sm"></span><span class="truncate"><strong>T5:</strong> Ativ. Tutor e % Cursista Trilha 5</span></div>`);
             if(showT6) legendItems.push(`<div class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-cyan-500 border border-cyan-800 rounded-sm"></span><span class="truncate"><strong>T6:</strong> Ativ. Tutor e % Cursista Trilha 6</span></div>`);
             
-            legendItems.push(`<div class="flex items-center gap-1"><span class="inline-block w-3 h-3" style="background-color: #cbd5e1; border: 1px solid #475569; border-radius: 2px;"></span><span class="truncate"><strong>Prazo Extendido para Entregar</strong></span></div>`);
+            legendItems.push(`<div class="flex items-center gap-1"><span class="inline-block w-3 h-3" style="background-color: #cbd5e1; border: 1px solid #475569; border-radius: 2px;"></span><span class="truncate"><strong>Sob Intervenção da supervisora Letícia</strong></span></div>`);
 
             let legendHtml = legendItems.length > 0 ? `<div class="grid grid-cols-3 gap-x-2 gap-y-1 text-[7.5px] text-slate-900 bg-slate-100 p-1.5 rounded-lg border border-slate-300 font-semibold">${legendItems.join('')}</div>` : '';
 
