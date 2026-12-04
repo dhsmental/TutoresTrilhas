@@ -387,7 +387,7 @@
             if (!nomeCompleto) return "";
             const normalizado = nomeCompleto.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
             if (normalizado === "joseane batista de azevedo ramalho") {
-                return "<b>SOB INTERVEÇÃO</b> ";
+                return "<b>SOB INTERVENÇÃO</b> ";
             }
             const partes = nomeCompleto.trim().split(/\s+/);
             if (partes.length <= 1) return nomeCompleto;
